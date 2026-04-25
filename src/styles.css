@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: hsl(220 20% 4%);
+  --foreground: hsl(210 20% 95%);
+  --card: hsl(220 18% 8%);
+  --card-foreground: hsl(210 20% 95%);
+  --popover: hsl(220 18% 8%);
+  --popover-foreground: hsl(210 20% 95%);
+  --primary: hsl(160 84% 39%);
+  --primary-foreground: hsl(220 20% 4%);
+  --secondary: hsl(220 16% 14%);
+  --secondary-foreground: hsl(210 20% 85%);
+  --muted: hsl(220 14% 12%);
+  --muted-foreground: hsl(215 12% 60%);
+  --accent: hsl(270 60% 55%);
+  --accent-foreground: hsl(210 20% 95%);
+  --destructive: hsl(0 72% 51%);
+  --destructive-foreground: hsl(210 40% 98%);
+  --border: hsl(220 14% 16%);
+  --input: hsl(220 14% 16%);
+  --ring: hsl(160 84% 39%);
+
+  --gradient-primary: linear-gradient(135deg, hsl(160 84% 39%), hsl(180 70% 35%));
+  --gradient-accent: linear-gradient(135deg, hsl(270 60% 55%), hsl(300 60% 50%));
+  --gradient-card: linear-gradient(145deg, hsl(220 18% 10%), hsl(220 18% 6%));
+  --gradient-hero: linear-gradient(135deg, hsl(160 84% 39% / 0.15), hsl(270 60% 55% / 0.1));
+  --shadow-glow: 0 0 40px hsl(160 84% 39% / 0.15);
+  --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.3);
+
+  --sidebar: hsl(220 18% 6%);
+  --sidebar-foreground: hsl(210 20% 85%);
+  --sidebar-primary: hsl(160 84% 39%);
+  --sidebar-primary-foreground: hsl(220 20% 4%);
+  --sidebar-accent: hsl(220 16% 14%);
+  --sidebar-accent-foreground: hsl(210 20% 85%);
+  --sidebar-border: hsl(220 14% 16%);
+  --sidebar-ring: hsl(160 84% 39%);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
+
+  /* Hide Lovable "Edit with Lovable" button */
+  #lovable-tagger,
+  .lovable-tagger,
+  #lovable-badge,
+  .lovable-badge,
+  [id^="lovable-"],
+  [class^="lovable-"] {
+    display: none !important;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-gradient-primary { background: var(--gradient-primary); }
+  .bg-gradient-accent { background: var(--gradient-accent); }
+  .bg-gradient-card { background: var(--gradient-card); }
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .glass {
+    backdrop-filter: blur(12px);
+    background: hsl(220 18% 8% / 0.7);
+    border: 1px solid hsl(220 14% 16% / 0.5);
+  }
+}
